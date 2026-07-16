@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiss ka sakin ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        /* FIXES THE BLUE HIGHLIGHT ON MOBILE */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #ffdde1;
+            background: linear-gradient(135deg, #ee9ca7 0%, #ffdde1 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            /* Prevents weird selection while clicking for hearts */
+            user-select: none; 
+        }
+
+        /* The Envelope Container */
+        #envelope-wrapper {
+            perspective: 1000px;
+            transition: all 1s ease;
+        }
+
+        .envelope {
+            width: 280px;
+            height: 180px;
+            background: #d81b60;
+            position: relative;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 90px solid #ad1457;
+            transform-origin: top;
+            z-index: 2;
+        }
+
+        .envelope-text {
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            z-index: 1;
+            margin-top: 20px;
+        }
+
+        /* The Letter */
+        #letter-main {
+            display: none;
+            width: 85%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.1);
+            border: 8px double #ffafbd;
+            animation: slideUp 0.8s ease-out;
+            user-select: text; /* Allows her to select the text letter */
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .content {
+            white-space: pre-wrap;
+            line-height: 1.6;
+            color: #333;
+            font-size: 1rem;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 24px;
+            animation: fly 1s ease-out forwards;
+        }
+
+        @keyframes fly {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body onclick="createBurst(event)">
+
+    <div id="envelope-wrapper" onclick="openLetter()">
+        <div class="envelope">
+            <div class="envelope-text">Tap to Open ❤️</div>
+        </div>
+    </div>
+
+    <div id="letter-main">
+        <h1>You Made It!</h1>
+        <div class="content">HALURRR BIBILOVES KUUU!! Same design ule, medyo cram kasi pu e and I'm writing this late at night na rinnn. I hope you got the sleep you deserve and rested well. To start, I'm SUPER SUPER DUPER proud of you po, sobra pa sa sobra. Despite the things that didn't go well sa week mong 'to, you stil did great. Super great and I'm proud na you made it this far. The research proposal na nauwi sa sandamakmak na revisions, the recitations na na-miss out, the stress the groupings , the struggles sa pag hahanap ng rrls, the days na di sapat tulog mo and yet you still managed to push through and continue your day well, lahat po ng yon ay acknowledged and seen. I'm super proud of you po for pushing through my baby! Even if others won't mind or doesn't mind with your struggles, I surely do and will make sure you are acknowledged. I hope Kahit paulit-ulit na 'tong taters na 'to, I know that it's something na you like e. Kung kaya lang padalhan pa kita ng isang truck nan HHAHAAHAHAHHAHAHA. Ang hihingi ay mababaog tandaan nila yan. 
+
+Pero yon po baby, to keep things short and I hope mababasa mo 'to sa bahay or sa school, wag sa tabi ko. Para kong non-chalant, wala kasing emoji sa laptop piste ba. Pero yon pooo, always remember na I'm here, nandito ako para tulungan ka whether sa school or emotional problems moooo. Whatever it is about, tutulungan kita and will make sure to help you stand back up to your feet. Again po, as I've said before, we can focus on healing you first before we mend our relationship. I won't demand an exact reciprocation po on everything just in case you feel guilty of dismissing me, you and I chose this path together, rebuilding something new and I'm aware of the setbacks and things I have to gain back po. Don't worry my baby, I'll help and wait for you to heal. Ayon poo, to end this on a good noteee. I AM PROUD OF YOUUU, PALAGI AT PALAGIIII. ILOVEYOUMYBABYYYY! ALWAYSSSSS. Thank you for the chance uli to prove myself and prove your worth. Iloveyousomuchh! MWAHMWAHMWAHMWAHMWAH!!</div>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById('envelope-wrapper').classList.add('hidden');
+            document.getElementById('letter-main').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function createBurst(e) {
+            // Support both mouse and touch events
+            const xPos = e.clientX || (e.touches && e.touches[0].clientX);
+            const yPos = e.clientY || (e.touches && e.touches[0].clientY);
+
+            const hearts = ['❤️', '💖', '💕', '💗', '💘'];
+            for (let i = 0; i < 6; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                const x = (Math.random() - 0.5) * 200;
+                const y = (Math.random() - 0.5) * 200;
+                
+                particle.style.setProperty('--x', `${x}px`);
+                particle.style.setProperty('--y', `${y}px`);
+                particle.style.left = xPos + 'px';
+                particle.style.top = yPos + 'px';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
